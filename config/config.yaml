@@ -1,0 +1,98 @@
+# WherePaper configuration
+
+# arXiv categories to monitor
+arxiv_categories:
+  - cs.AI
+  - cs.LG
+  - cs.CL
+  - cs.CV
+  - stat.ML
+
+# How many hours back to fetch (avoid reprocessing old papers)
+fetch:
+  lookback_hours: 30        # slightly over 1 day to avoid gaps with cron
+  max_results_per_category: 200
+  request_delay_seconds: 3  # be polite to arXiv
+
+# Organizations to track: display_name -> list of match strings
+# Matching is case-insensitive substring match in abstract + author affiliation
+organizations:
+  OpenAI:
+    - "OpenAI"
+    - "open ai"
+
+  Google DeepMind:
+    - "Google DeepMind"
+    - "DeepMind"
+    - "Google Research"
+    - "Google Brain"
+
+  Anthropic:
+    - "Anthropic"
+
+  Meta AI:
+    - "Meta AI"
+    - "Facebook AI Research"
+    # "FAIR" removed: also means Findable/Accessible/Interoperable/Reusable (open science)
+    # "fair" removed: too common as English adjective
+
+  Microsoft Research:
+    - "Microsoft Research"
+    # "MSR" removed: too short, ambiguous
+
+  Apple:
+    - "Apple Inc"
+    - "Apple Research"
+
+  NVIDIA Research:
+    - "NVIDIA Research"
+    - "NVIDIA Labs"
+
+  Stanford:
+    - "Stanford University"
+    - "Stanford AI Lab"
+    # "SAIL" removed: too short, ambiguous
+
+  MIT:
+    - "Massachusetts Institute of Technology"
+    - "MIT CSAIL"
+
+  Berkeley:
+    - "UC Berkeley"
+    - "University of California, Berkeley"
+
+  CMU:
+    - "Carnegie Mellon University"
+    # "CMU" removed: appears in dataset names (CMU-MOSI, CMU-MOSEI) and URLs
+
+# Semantic Scholar enrichment (optional)
+# Get a free API key at https://www.semanticscholar.org/product/api
+semantic_scholar:
+  enabled: false
+  api_key: ""               # leave empty to use unauthenticated (lower rate limit)
+  # Enrich papers that matched by text but need affiliation verification
+  enrich_on_match: false    # if true, verify affiliation via S2 on every text match
+
+# Notification settings
+notification:
+  type: console             # console | email | both
+  # Minimum number of papers to trigger notification (avoids noise)
+  min_papers_to_notify: 1
+  email:
+    smtp_server: smtp.gmail.com
+    port: 587
+    sender: ""
+    password: ""            # use Gmail App Password
+    recipient: ""
+
+# Database
+database:
+  path: data/papers.db
+
+# Logging
+logging:
+  level: INFO               # DEBUG | INFO | WARNING | ERROR
+  file: logs/wherepaper.log
+  max_bytes: 10485760       # 10 MB
+  backup_count: 5
+  json_format: false        # set true for structured logs (future use)
